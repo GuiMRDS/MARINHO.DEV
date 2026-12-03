@@ -681,3 +681,12 @@ body {
 }
 
 @tailwind utilities;
+
+/* --- Seletor de idioma --- */
+.lang-switcher summary::-webkit-details-marker {
+    display: none;
+}
+
+.lang-switcher:not([open]) ul {
+    display: none;
+}

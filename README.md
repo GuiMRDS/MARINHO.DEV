@@ -25,6 +25,14 @@ Portfólio pessoal de **Guilherme Marinho**, desenvolvedor full stack com foco e
 
 Animações, efeito *flashlight* e inclinação 3D nos cards respeitam `prefers-reduced-motion` e ficam desligados em telas touch.
 
+## Idiomas
+
+O site existe em português (`/`), inglês (`/en/`) e espanhol (`/es/`).
+
+- **Automático:** na primeira visita, o site abre no idioma do navegador (pt, en ou es). Qualquer outro idioma cai no inglês.
+- **Manual:** o seletor no topo troca o idioma, e essa escolha fica salva (`localStorage`) e passa a valer no lugar da escolha automática.
+- **Textos:** ficam em `src/i18n/pt.ts`, `en.ts` e `es.ts`, com a mesma estrutura nos três. A página (`src/components/HomePage.astro`) guarda só a estrutura, os links, as imagens e os ícones.
+
 ## Rodando localmente
 
 Pré-requisito: Node.js 22.12 ou superior.

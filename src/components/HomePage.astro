@@ -1,0 +1,959 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Button from './Button.astro';
+import TimelineCard from './TimelineCard.astro';
+import CompetencyCard from './CompetencyCard.astro';
+import EducationCard from './EducationCard.astro';
+import ProjectCard from './ProjectCard.astro';
+import HighlightProjectCard from './HighlightProjectCard.astro';
+import EvidenceCard from './EvidenceCard.astro';
+import { getContent, type Lang } from '../i18n';
+
+interface Props {
+    lang: Lang;
+}
+
+// Página única renderizada em cada idioma (src/pages/index.astro, en/ e es/).
+// Textos ficam em src/i18n; aqui ficam só estrutura, links, imagens e ícones.
+const { lang } = Astro.props;
+const t = getContent(lang);
+const tl = t.about.timeline;
+const fp = t.projects.featured;
+const hl = t.projects.highlights;
+const ev = t.projects.evidence;
+
+/** junta os rótulos traduzidos das tags com os ícones (mesma ordem) */
+const withIcons = (labels: string[], icons: (string | undefined)[]) =>
+    labels.map((label, i) => ({ icon: icons[i], label }));
+---
+
+<Layout lang={lang}>
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-[#050505] flex flex-col items-center justify-center">
+        <div class="relative">
+            <div
+                class="font-oswald text-5xl md:text-7xl font-bold text-white tracking-tighter uppercase mb-4 overflow-hidden">
+                <span id="loader-logo"
+                    class="block translate-y-full transition-transform duration-1000 pr-4">Marinho<span
+                        class="text-primary italic">.dev</span></span>
+            </div>
+            <div class="h-[2px] w-0 bg-primary transition-all duration-1500 ease-in-out shadow-[0_0_15px_#FF5C00]"
+                id="loader-bar"></div>
+        </div>
+        <div class="mt-8 font-mono text-[9px] text-white/20 uppercase tracking-[0.5em] overflow-hidden">
+            <span id="loader-status"
+                class="block translate-y-full transition-transform duration-700">System.Initialize()</span>
+        </div>
+    </div>
+
+    <!-- Background Grid -->
+    <div class="bg-grid"></div>
+
+    <!-- Navigation Header -->
+    <Header lang={lang} />
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero"
+            class="min-h-screen relative flex items-center justify-center px-5 sm:px-6 pt-28 sm:pt-32 pb-12 overflow-hidden bg-white">
+            <div class="max-w-[1300px] w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Content -->
+                <div class="relative z-10 reveal-stagger" id="hero-content">
+
+                    <div
+                        class="inline-flex items-center gap-3 px-4 py-2 bg-black/5 border border-black/10 rounded-full mb-8">
+                        <span class="w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_10px_#FF5C00]"></span>
+                        <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-muted">{t.hero.available}</span>
+                    </div>
+
+                    <h1
+                        class="text-[12vw] sm:text-[10vw] lg:text-[7vw] xl:text-[6.5rem] font-oswald font-bold leading-[0.85] uppercase tracking-tighter mb-8">
+                        <span class="block">{t.hero.headline[0]}</span>
+                        <span
+                            class="block bg-gradient-to-r from-[#FF5C00] to-[#FF8A00] bg-clip-text text-transparent">{t.hero.headline[1]}</span>
+                        <span class="block text-transparent py-2"
+                            style="-webkit-text-stroke: 1.5px #050505;">{t.hero.headline[2]}</span>
+                        <span class="block">{t.hero.headline[3]}</span>
+                    </h1>
+
+                    <p class="max-w-lg text-base lg:text-lg text-neutral-600 font-space leading-relaxed mb-10">
+                        {t.hero.intro}
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 mb-10">
+                        <Button href="#projetos" variant="primary" size="md">
+                            {t.hero.ctaProjects}
+                        </Button>
+
+                        <Button href="#sobre" variant="outline" size="md" icon="solar:arrow-right-bold">
+                            {t.hero.ctaAbout}
+                        </Button>
+                    </div>
+
+                </div>
+
+                <!-- Right Visual -->
+                <div class="relative flex justify-center lg:justify-end image-reveal" id="hero-image">
+                    <div
+                        class="flashlight-card glass-panel rounded-[2.5rem] sm:rounded-[4rem] overflow-visible aspect-[4/5] w-full max-w-[420px] lg:max-w-[500px] group">
+                        <!-- Main Image Container -->
+                        <div class="w-full h-full rounded-[2.5rem] sm:rounded-[4rem] overflow-hidden relative">
+                            <img src="/images/profile.webp" class="profile-img w-full h-full object-cover"
+                                width="640" height="641" fetchpriority="high" decoding="async"
+                                alt="Guilherme Marinho">
+
+                            <!-- Decorative Frame -->
+                            <div
+                                class="absolute inset-4 sm:inset-6 border border-black/10 rounded-[2rem] sm:rounded-[3rem] pointer-events-none group-hover:border-primary/30 transition-colors duration-500 z-20">
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 1 (Top Right) -->
+                        <div class="badge top-[6%] right-3 xl:-right-[5%] shadow-2xl scale-[0.8] sm:scale-90 origin-right" style="animation-delay: 0s;">
+                            <iconify-icon icon="solar:shield-check-bold"
+                                style="color: #FF5C00; font-size: 18px;"></iconify-icon>
+                            {t.hero.badgeSecurity}
+                        </div>
+
+                        <!-- Floating Badge 2 (Bottom Left) -->
+                        <div class="badge badge-dark bottom-[8%] left-3 xl:-left-[8%] shadow-2xl scale-[0.8] sm:scale-90 origin-left"
+                            style="animation-delay: -3s;">
+                            <iconify-icon icon="solar:cpu-bold" style="color: #FFFFFF; font-size: 18px;"></iconify-icon>
+                            {t.hero.badgeFullStack}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: Timeline -->
+        <section id="sobre" class="timeline-container">
+
+            <!-- Tech Marquee (Infinite Loop) -->
+            <div class="py-16 border-y border-white/5 bg-white/[0.01] overflow-hidden mb-12 relative">
+                <!-- Edge Masks for smooth fade -->
+                <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-dark to-transparent z-10"></div>
+                <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-dark to-transparent z-10"></div>
+
+                <div class="flex animate-marquee whitespace-nowrap gap-24 items-center w-max">
+                    <!-- Set 1 -->
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:csharp" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">C#</span>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:microsoftsqlserver" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">SQL Server</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:docker" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">Docker</span>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:python" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">Python</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:postgresql" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">PostgreSQL</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:react" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">React</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:nextdotjs" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">Next.js</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:nodedotjs" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">Node.js</span>
+                    </div>
+
+                    <!-- Set 2 (Identical for seamless loop) -->
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:csharp" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">C#</span>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:microsoftsqlserver" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">SQL Server</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:docker" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">Docker</span>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:python" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">Python</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:postgresql" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">PostgreSQL</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:react" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">React</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:nextdotjs" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">Next.js</span>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 text-white/25 hover:text-primary/50 transition-colors cursor-default">
+                        <iconify-icon icon="simple-icons:nodedotjs" class="text-4xl"></iconify-icon>
+                        <span class="text-2xl font-oswald font-medium uppercase tracking-[0.2em]">Node.js</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Decorative Blobs -->
+            <div class="floating-blob w-[400px] h-[400px] bg-primary/20 top-0 -left-48"></div>
+            <div class="floating-blob w-[300px] h-[300px] bg-blue-500/10 bottom-0 -right-24"></div>
+
+            <div class="max-w-[1300px] mx-auto px-4 sm:px-6 relative z-10">
+                <!-- Headline -->
+                <div class="text-center mb-16 sm:mb-20 md:mb-24 reveal-in">
+                    <h2
+                        class="text-3xl sm:text-4xl md:text-6xl font-oswald font-medium uppercase tracking-tighter leading-tight sm:leading-none mb-4 sm:mb-6 text-white">
+                        {t.about.titleLead} <br class="hidden sm:inline">
+                        <span
+                            class="bg-gradient-to-r from-[#FF5C00] via-[#FF8A00] to-[#FF2E00] bg-clip-text text-transparent italic text-gradient-fix drop-shadow-[0_0_15px_rgba(255,92,0,0.3)]">
+                            {t.about.titleHighlight}</span>
+                    </h2>
+                    <p class="text-white/60 text-sm sm:text-base md:text-xl max-w-3xl mx-auto uppercase tracking-wider sm:tracking-widest font-space">
+                        {t.about.subtitle}
+                    </p>
+                </div>
+
+                <!-- Timeline Path -->
+                <div class="relative pl-8 sm:pl-10 lg:pl-0">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-progress"></div>
+
+                    <!-- Career Phases -->
+                    <div class="space-y-16 sm:space-y-24 lg:space-y-32">
+                        <!-- Phase 1: Freelancer -->
+                        <TimelineCard
+                            id="timeline-start"
+                            year={tl.freelancer.year}
+                            yearMobile={tl.freelancer.yearMobile}
+                            title={tl.freelancer.title}
+                            highlightText={tl.freelancer.highlight}
+                            gradientClass="from-[#FF5C00] to-[#FF8A00]"
+                            dotBorderColor="border-primary"
+                            description={tl.freelancer.description}
+                            tags={withIcons(tl.freelancer.tags, ["simple-icons:wordpress", "simple-icons:css3", "simple-icons:javascript", "solar:palette-bold"])}
+                            side="left"
+                        />
+
+                        <!-- Phase 2: UNIP -->
+                        <TimelineCard
+                            year={tl.unip.year}
+                            yearMobile={tl.unip.yearMobile}
+                            title={tl.unip.title}
+                            highlightText={tl.unip.highlight}
+                            gradientClass="from-amber-400 to-amber-600"
+                            dotBorderColor="border-amber-400"
+                            description={tl.unip.description}
+                            tags={withIcons(tl.unip.tags, ["simple-icons:linux", "solar:shield-keyhole-bold"])}
+                            side="right"
+                        />
+
+                        <!-- Phase 3: Formação Full Stack -->
+                        <TimelineCard
+                            year={tl.education.year}
+                            yearMobile={tl.education.yearMobile}
+                            title={tl.education.title}
+                            highlightText={tl.education.highlight}
+                            gradientClass="from-emerald-400 to-emerald-600"
+                            dotBorderColor="border-emerald-400"
+                            description={tl.education.description}
+                            tags={withIcons(tl.education.tags, ["simple-icons:python", "simple-icons:dotnet", "solar:magic-stick-bold"])}
+                            side="left"
+                        />
+
+                        <!-- Phase 4: FADI -->
+                        <TimelineCard
+                            year={tl.fadi.year}
+                            yearMobile={tl.fadi.yearMobile}
+                            title={tl.fadi.title}
+                            highlightText={tl.fadi.highlight}
+                            gradientClass="from-cyan-400 to-cyan-600"
+                            dotBorderColor="border-cyan-400"
+                            description={tl.fadi.description}
+                            tags={withIcons(tl.fadi.tags, ["simple-icons:wordpress", "solar:database-bold", "solar:settings-minimalistic-bold"])}
+                            side="right"
+                        />
+
+                        <!-- Phase 5: Software Engineer -->
+                        <TimelineCard
+                            id="timeline-end"
+                            year={tl.current.year}
+                            yearMobile={tl.current.yearMobile}
+                            title={tl.current.title}
+                            highlightText={tl.current.highlight}
+                            gradientClass="from-indigo-400 to-indigo-600"
+                            dotBorderColor="border-indigo-400"
+                            description={tl.current.description}
+                            tags={withIcons(tl.current.tags, ["simple-icons:nodedotjs", "solar:magic-stick-bold", "solar:shield-check-bold"])}
+                            side="left"
+                        />
+                    </div>
+                </div>
+
+                <!-- Technical Summary / Competencies -->
+                <div class="mt-20 sm:mt-28 md:mt-36 lg:mt-48 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 reveal-in">
+                    <CompetencyCard
+                        title={t.about.competencies.title}
+                        competencies={[
+                            {
+                                title: t.about.competencies.fullStack,
+                                icons: ["simple-icons:csharp", "simple-icons:nextdotjs", "simple-icons:python"],
+                                description: "C#, .NET, Python, React, SOLID"
+                            },
+                            {
+                                title: t.about.competencies.aiSecurity,
+                                icons: ["solar:magic-stick-bold", "solar:shield-check-bold", "simple-icons:docker"],
+                                description: "GenAI, LLMs, Ethical Hacking, DevSecOps"
+                            }
+                        ]}
+                    />
+                    <EducationCard {...t.about.education} />
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Projects -->
+        <section id="projetos" class="projects-container">
+            <div class="max-w-[1300px] mx-auto px-6 relative z-10">
+                <!-- Headline -->
+                <div class="mb-12 md:mb-16 reveal-in">
+                    <h2
+                        class="text-[2.6rem] leading-[0.95] sm:text-5xl md:text-6xl font-oswald font-medium uppercase tracking-tighter md:leading-none mb-6 text-white">
+                        {t.projects.titleLead} <span
+                            class="bg-gradient-to-r from-white via-white/90 to-white/40 bg-clip-text text-transparent">{t.projects.titleMid}</span> <br>
+                        <span
+                            class="bg-gradient-to-r from-[#FF5C00] via-[#FF8A00] to-[#FF2E00] bg-clip-text text-transparent italic text-gradient-fix drop-shadow-[0_0_15px_rgba(255,92,0,0.3)]">{t.projects.titleHighlight}</span>
+                    </h2>
+                    <p class="text-white/60 text-sm sm:text-lg md:text-xl max-w-2xl uppercase tracking-wider sm:tracking-widest font-space">
+                        {t.projects.subtitle}
+                    </p>
+                </div>
+
+                <!-- Projects Content -->
+                <div class="flex flex-col gap-12 md:gap-20">
+
+                    <!-- PRIMARY FEATURED PROJECTS GRID -->
+                    <div class="reveal-in flex flex-col gap-8 md:gap-12">
+                        <!-- NEXUS-AI -->
+                        <ProjectCard
+                            lang={lang}
+                            category={fp.nexus.category}
+                            title="Nexus"
+                            highlightTitle="AI"
+                            status={fp.nexus.status}
+                            statusClass="production"
+                            problem={fp.nexus.problem}
+                            description={fp.nexus.description}
+                            image="/images/projects/nexus-ai.webp"
+                            imagePosition="53% 50%"
+                            imageAlt="Nexus AI"
+                            link="https://github.com/GuiMRDS/Nexus-AI"
+                            tags={[
+                                { icon: "simple-icons:python", label: "Python" },
+                                { icon: "simple-icons:fastapi", label: "FastAPI" },
+                                { icon: "simple-icons:langchain", label: "LangChain" },
+                                { label: "ChromaDB" },
+                                { icon: "simple-icons:docker", label: "Docker" }
+                            ]}
+                        />
+
+                        <!-- NEWS ANALYTICS PLATFORM -->
+                        <ProjectCard
+                            lang={lang}
+                            category={fp.news.category}
+                            title="News"
+                            highlightTitle="Analytics"
+                            status={fp.news.status}
+                            statusClass="production"
+                            problem={fp.news.problem}
+                            description={fp.news.description}
+                            image="/images/projects/news-analytics.webp"
+                            imagePosition="0% 50%"
+                            imageAlt="News Analytics Platform"
+                            link="https://github.com/GuiMRDS/News_Analytics_Platform"
+                            tags={[
+                                { icon: "simple-icons:python", label: "Python" },
+                                { label: "Agno" },
+                                { label: "Groq" },
+                                { icon: "simple-icons:javascript", label: "JavaScript" }
+                            ]}
+                        />
+
+                        <!-- WEBPRIME MOTORS -->
+                        <ProjectCard
+                            lang={lang}
+                            category={fp.webprime.category}
+                            title="WebPrime"
+                            highlightTitle="Motors"
+                            status={fp.webprime.status}
+                            statusClass="production"
+                            problem={fp.webprime.problem}
+                            description={fp.webprime.description}
+                            image="/images/projects/webprime-motors.webp"
+                            imagePosition="27% 50%"
+                            imageAlt="WebPrime Motors"
+                            link="https://github.com/GuiMRDS/WebPrimeMotors"
+                            tags={[
+                                { icon: "simple-icons:dotnet", label: "ASP.NET MVC" },
+                                { label: "EF Core" },
+                                { icon: "simple-icons:microsoftsqlserver", label: "SQL Server" },
+                                { icon: "simple-icons:bootstrap", label: "Bootstrap" }
+                            ]}
+                        />
+
+                        <!-- XEDIT -->
+                        <ProjectCard
+                            lang={lang}
+                            category={fp.xedit.category}
+                            highlightTitle="Xedit"
+                            status={fp.xedit.status}
+                            statusClass="production"
+                            problem={fp.xedit.problem}
+                            description={fp.xedit.description}
+                            image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop"
+                            imageAlt="Xedit"
+                            link="https://github.com/GuiMRDS/xedit"
+                            demo="https://xedit.com.br"
+                            tags={[
+                                { icon: "simple-icons:nextdotjs", label: "Next.js" },
+                                { icon: "simple-icons:postgresql", label: "PostgreSQL" },
+                                { icon: "simple-icons:jest", label: "Jest" },
+                                { icon: "simple-icons:githubactions", label: "GitHub Actions" }
+                            ]}
+                        />
+                    </div>
+
+                    <!-- HIGHLIGHTS SLIDER -->
+                    <div class="slider-mask reveal-in">
+                        <div class="flex justify-between items-center gap-4 mb-6 md:mb-8 pb-4 border-b border-white/10">
+                            <h3
+                                class="text-xs font-mono bg-gradient-to-r from-[#FF5C00] to-[#FF8A00] bg-clip-text text-transparent uppercase tracking-[0.3em] md:tracking-[0.4em] font-bold">
+                                {t.projects.highlightsTitle}
+                            </h3>
+
+                            <!-- Setas do carrossel -->
+                            <div class="flex items-center gap-3">
+                                <button type="button" id="highlights-prev" aria-label={t.projects.prevLabel} aria-controls="highlights-slider"
+                                    class="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/60 hover:text-white hover:border-primary/50 hover:bg-primary/10 transition-colors disabled:opacity-30 disabled:pointer-events-none">
+                                    <iconify-icon icon="solar:arrow-left-linear" class="text-xl"></iconify-icon>
+                                </button>
+                                <button type="button" id="highlights-next" aria-label={t.projects.nextLabel} aria-controls="highlights-slider"
+                                    class="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/60 hover:text-white hover:border-primary/50 hover:bg-primary/10 transition-colors disabled:opacity-30 disabled:pointer-events-none">
+                                    <iconify-icon icon="solar:arrow-right-linear" class="text-xl"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="highlights-slider" class="highlights-slider">
+                            <!-- HIGHLIGHT: Biblioteca Virtual -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="📚 .NET"
+                                codeTag={hl.biblioteca.codeTag}
+                                title={hl.biblioteca.title}
+                                problem={hl.biblioteca.problem}
+                                description={hl.biblioteca.description}
+                                image="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop"
+                                link="https://github.com/GuiMRDS/Biblioteca_Virtual"
+                            />
+
+                            <!-- HIGHLIGHT: Vision Mind -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="🧠 GenAI"
+                                codeTag={hl.vision.codeTag}
+                                title={hl.vision.title}
+                                problem={hl.vision.problem}
+                                description={hl.vision.description}
+                                image="/images/projects/vision-mind.webp"
+                                imagePosition="26% 50%"
+                                link="https://github.com/GuiMRDS/Vision_Mind"
+                                highlightClass="project-card-highlight"
+                            />
+
+                            <!-- HIGHLIGHT: Banco Digital -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="🏦 Java"
+                                codeTag={hl.banco.codeTag}
+                                title={hl.banco.title}
+                                problem={hl.banco.problem}
+                                description={hl.banco.description}
+                                image="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?q=80&w=1200&auto=format&fit=crop"
+                                link="https://github.com/GuiMRDS/Banco_Digital"
+                            />
+
+                            <!-- HIGHLIGHT: Agente Agno -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="🤖 Agents"
+                                codeTag={hl.agno.codeTag}
+                                title={hl.agno.title}
+                                problem={hl.agno.problem}
+                                description={hl.agno.description}
+                                image="/images/projects/agente-agno.webp"
+                                imagePosition="62% 50%"
+                                link="https://github.com/GuiMRDS/Agente_Agno"
+                                highlightClass="project-card-highlight"
+                            />
+
+                            <!-- HIGHLIGHT: FilmsPro -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="🎬 API"
+                                codeTag={hl.filmspro.codeTag}
+                                title={hl.filmspro.title}
+                                problem={hl.filmspro.problem}
+                                description={hl.filmspro.description}
+                                image="/images/projects/filmspro.webp"
+                                link="https://github.com/GuiMRDS/FilmsPro"
+                            />
+
+                            <!-- HIGHLIGHT: Ransomware Shield -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="🔒 Cyber"
+                                codeTag={hl.ransomware.codeTag}
+                                title={hl.ransomware.title}
+                                problem={hl.ransomware.problem}
+                                description={hl.ransomware.description}
+                                image="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
+                                link="https://github.com/GuiMRDS/Ransomware_and_Keylogger_Shield"
+                                highlightClass="project-card-highlight"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Small Call to Action (GitHub Link) -->
+                <div
+                    class="mb-16 md:mb-24 flex flex-col justify-center items-center text-center p-8 md:p-12 border border-white/5 border-dashed rounded-[2.5rem] md:rounded-[3rem] reveal-in hover:bg-white/[0.02] transition-colors group">
+                    <iconify-icon icon="solar:add-circle-bold"
+                        class="text-4xl md:text-5xl text-white/10 mb-4 md:mb-6 group-hover:text-primary/30 transition-colors"></iconify-icon>
+                    <p class="text-muted text-xs uppercase tracking-[0.4em]">{t.projects.exploreGithub}</p>
+                    <a href="https://github.com/GuiMRDS" target="_blank" rel="noopener noreferrer"
+                        class="text-white font-oswald uppercase text-xl md:text-2xl mt-3 md:mt-4 hover:text-primary transition-colors">@GuiMRDS</a>
+                </div>
+
+                <!-- ARCHIVE: Evidence Metrics -->
+                <div
+                    class="pt-12 md:pt-16 pb-16 md:pb-36 border-t border-white/5 reveal-in max-w-6xl mx-auto">
+                    <div class="flex items-center gap-4 mb-12 md:mb-16 justify-center text-center">
+                        <div class="h-[1px] w-8 md:w-12 bg-white/10"></div>
+                        <span
+                            class="text-[10px] font-mono text-white/40 uppercase tracking-[0.4em] md:tracking-[0.6em] font-bold">{t.projects.evidenceTitle}</span>
+                        <div class="h-[1px] w-8 md:w-12 bg-white/10"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 justify-items-center">
+                        <!-- Evidence Card 1: Projetos Publicados -->
+                        <EvidenceCard
+                            icon="solar:rocket-bold"
+                            metric={ev.projects.metric}
+                            title={ev.projects.title}
+                            description={ev.projects.description}
+                            tag={ev.projects.tag}
+                            isPrimary={true}
+                        />
+
+                        <!-- Evidence Card 2: Trajetória Prática -->
+                        <EvidenceCard
+                            icon="solar:code-circle-bold"
+                            metric={ev.experience.metric}
+                            title={ev.experience.title}
+                            description={ev.experience.description}
+                            tag={ev.experience.tag}
+                            isPrimary={false}
+                        />
+
+                        <!-- Evidence Card 3: Stack de Desenvolvimento -->
+                        <EvidenceCard
+                            icon="solar:cpu-bold"
+                            metric={ev.stack.metric}
+                            title={ev.stack.title}
+                            description={ev.stack.description}
+                            tag={ev.stack.tag}
+                            isPrimary={true}
+                        />
+
+                        <!-- Evidence Card 4: Infraestrutura Real -->
+                        <EvidenceCard
+                            icon="solar:server-bold"
+                            metric={ev.infra.metric}
+                            title={ev.infra.title}
+                            description={ev.infra.description}
+                            tag={ev.infra.tag}
+                            isPrimary={false}
+                        />
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4/5: CONTACT MASTERPIECE (Inspired by Future UI v5) -->
+        <section id="contato"
+            class="min-h-screen py-16 md:py-24 flex items-center px-5 sm:px-6 bg-[#050505] overflow-hidden reveal-in relative z-20">
+            <!-- Advanced Transition Mask -->
+            <div
+                class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent">
+            </div>
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-[500px] bg-primary/5 blur-[120px] rounded-[100%] -translate-y-1/2 pointer-events-none -z-10">
+            </div>
+
+            <!-- Ambient Glows -->
+            <div
+                class="absolute bottom-1/4 right-1/4 w-[800px] h-[800px] bg-primary/5 blur-[180px] rounded-full pointer-events-none -z-10 animate-pulse">
+            </div>
+
+            <div class="max-w-[1300px] w-full mx-auto relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+
+                    <!-- Left: Large Typography & CTA -->
+                    <div class="flex flex-col gap-10">
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-12 h-[1px] bg-primary"></span>
+                                <span
+                                    class="text-[10px] font-mono font-bold uppercase tracking-[0.4em] text-primary">{t.contact.kicker}</span>
+                            </div>
+                            <h2
+                                class="font-oswald text-[15vw] sm:text-7xl md:text-8xl uppercase font-bold tracking-tighter leading-[0.85] text-white">
+                                {t.contact.titleLead} <br />
+                                <span
+                                    class="bg-gradient-to-r from-primary via-[#FF8A00] to-[#FF2E00] bg-clip-text text-transparent italic text-gradient-fix drop-shadow-[0_0_30px_rgba(255,92,0,0.5)]">{t.contact.titleHighlight}</span>
+                            </h2>
+
+                        </div>
+
+                        <p class="font-space text-sm sm:text-lg text-white/50 leading-relaxed uppercase tracking-wider sm:tracking-widest max-w-xl">
+                            {t.contact.text}
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4">
+                            <!-- WhatsApp Button -->
+                            <Button href="https://wa.me/5515991195225" target="_blank" variant="beam" size="lg" icon="logos:whatsapp-icon" class="w-full sm:w-auto">
+                                WhatsApp
+                            </Button>
+
+                            <!-- Email Button -->
+                            <Button href="mailto:guimars22@gmail.com" variant="glass" size="lg" icon="solar:letter-bold" class="w-full sm:w-auto">
+                                {t.contact.email}
+                            </Button>
+
+                            <!-- LinkedIn Button -->
+                            <Button href="https://www.linkedin.com/in/guilherme-marinho04/" target="_blank" variant="glass" size="lg" icon="simple-icons:linkedin" class="w-full sm:w-auto">
+                                LinkedIn
+                            </Button>
+                        </div>
+
+                    </div>
+
+                    <!-- Right: Interactive Visual (Flashlight Reveal Style) -->
+                    <div class="relative flex justify-center lg:justify-end">
+                        <EvidenceCard
+                            statusTitle={t.contact.statusTitle}
+                            statusDescription={t.contact.statusDescription}
+                            statusLabel={t.contact.statusLabel}
+                            protocolLabel={t.contact.protocolLabel}
+                            protocol={t.contact.protocol}
+                            availability={t.contact.availability} />
+                    </div>
+                </div>
+
+                <!-- Footer Component -->
+                <Footer lang={lang} />
+            </div>
+        </section>
+    </main>
+
+    <!-- Smooth Scroll (Lenis): carregado aqui para não bloquear a renderização -->
+    <script is:inline src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <script is:inline>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        // Click Ripple: desenhado dentro de um "host" que recorta o efeito,
+        // sem alterar o overflow do elemento clicado (antes cortava os badges do hero).
+        if (!prefersReducedMotion) {
+            document.addEventListener('pointerdown', (e) => {
+                const target = e.target.closest('button, a, .flashlight-card');
+                if (!target) return;
+
+                if (getComputedStyle(target).position === 'static') {
+                    target.style.position = 'relative';
+                }
+
+                const rect = target.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+
+                const host = document.createElement('span');
+                host.className = 'ripple-host';
+                const ripple = document.createElement('span');
+                ripple.className = 'click-ripple';
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+                ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+                host.appendChild(ripple);
+                target.appendChild(host);
+                setTimeout(() => host.remove(), 750);
+            });
+        }
+
+        // Flashlight + rotação 3D: um cálculo por frame (rAF), lendo as posições
+        // antes de escrever estilos e ignorando cards fora da tela.
+        // Desligado em telas touch e com movimento reduzido.
+        const interactiveCards = Array.from(document.querySelectorAll('.flashlight-card, .project-card'));
+
+        if (hasFinePointer && !prefersReducedMotion) {
+            let pointer = null;
+            let frameQueued = false;
+
+            const updateCards = () => {
+                frameQueued = false;
+                if (!pointer) return;
+
+                const { x, y } = pointer;
+                const viewportHeight = window.innerHeight;
+                const measured = interactiveCards.map((card) => ({ card, rect: card.getBoundingClientRect() }));
+
+                measured.forEach(({ card, rect }) => {
+                    if (rect.bottom < 0 || rect.top > viewportHeight) return;
+
+                    card.style.setProperty('--mouse-x', `${x - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${y - rect.top}px`);
+
+                    const isNear = x >= rect.left - 100 && x <= rect.right + 100 &&
+                        y >= rect.top - 100 && y <= rect.bottom + 100;
+
+                    if (isNear) {
+                        const moveX = (x - (rect.left + rect.width / 2)) / 25;
+                        const moveY = (y - (rect.top + rect.height / 2)) / 25;
+                        const lift = card.classList.contains('project-card') ? ' translateY(-15px)' : '';
+                        card.style.transform = `rotateX(${-moveY}deg) rotateY(${moveX}deg)${lift}`;
+                    }
+                });
+            };
+
+            document.addEventListener('mousemove', (e) => {
+                pointer = { x: e.clientX, y: e.clientY };
+                if (!frameQueued) {
+                    frameQueued = true;
+                    requestAnimationFrame(updateCards);
+                }
+            }, { passive: true });
+
+            interactiveCards.forEach((card) => {
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                });
+            });
+        }
+
+        // Intersection Observer for Scroll Reveals
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal-in, .reveal-stagger, .image-reveal').forEach((el) => revealObserver.observe(el));
+
+        // Preloader: sai assim que as fontes carregam (mínimo de ~1s para a animação
+        // e máximo de ~2,5s), em vez de esperar o "load" de todas as imagens + 2s fixos.
+        (() => {
+            const preloader = document.getElementById('preloader');
+            const logo = document.getElementById('loader-logo');
+            const bar = document.getElementById('loader-bar');
+            const status = document.getElementById('loader-status');
+            if (!preloader || !logo || !bar || !status) return;
+
+            // A animação completa só roda na primeira visita da sessão;
+            // nas seguintes o preloader sai logo que as fontes estiverem prontas.
+            let seenBefore = false;
+            try {
+                seenBefore = sessionStorage.getItem('preloader-seen') === '1';
+                sessionStorage.setItem('preloader-seen', '1');
+            } catch (_) { /* storage bloqueado: segue com a animação normal */ }
+
+            const startedAt = performance.now();
+            const minVisible = prefersReducedMotion || seenBefore ? 0 : 1000;
+
+            setTimeout(() => {
+                logo.style.transform = 'translateY(0)';
+                status.style.transform = 'translateY(0)';
+                bar.style.width = '100%';
+            }, 100);
+
+            const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+            const maxWait = new Promise((resolve) => setTimeout(resolve, seenBefore ? 600 : 2500));
+
+            Promise.race([fontsReady, maxWait]).then(() => {
+                const remaining = Math.max(0, minVisible - (performance.now() - startedAt));
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    preloader.style.visibility = 'hidden';
+
+                    const heroContent = document.getElementById('hero-content');
+                    const heroImage = document.getElementById('hero-image');
+                    if (heroContent) heroContent.classList.add('active');
+                    if (heroImage) heroImage.classList.add('active');
+                }, remaining);
+            });
+        })();
+
+        // Smooth Scroll (Lenis) — desligado com movimento reduzido
+        let lenis = null;
+        if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+            lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                orientation: 'vertical',
+                gestureOrientation: 'vertical',
+                smoothWheel: true,
+                wheelMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+            });
+
+            const raf = (time) => {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            };
+            requestAnimationFrame(raf);
+        }
+
+        const scrollToTarget = (selector) => {
+            if (selector === '#hero') {
+                if (lenis) lenis.scrollTo(0);
+                else window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+                return;
+            }
+
+            const el = document.querySelector(selector);
+            if (!el) return;
+
+            if (lenis) {
+                lenis.scrollTo(el, { offset: -50, duration: 1.5 });
+            } else {
+                const top = el.getBoundingClientRect().top + window.scrollY - 50;
+                window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            }
+        };
+
+        // Handle Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
+                const selector = anchor.getAttribute('href');
+                if (!selector || selector.length < 2) return;
+                e.preventDefault();
+                scrollToTarget(selector);
+            });
+        });
+
+        // Back to Top button
+        const backToTopBtn = document.getElementById('back-to-top-btn');
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => scrollToTarget('#hero'));
+        }
+
+        // Setas do carrossel de destaques
+        (() => {
+            const slider = document.getElementById('highlights-slider');
+            const prev = document.getElementById('highlights-prev');
+            const next = document.getElementById('highlights-next');
+            if (!slider || !prev || !next) return;
+
+            const step = () => {
+                const item = slider.querySelector('.slider-item');
+                const gap = parseFloat(getComputedStyle(slider).columnGap) || 0;
+                return item ? item.getBoundingClientRect().width + gap : slider.clientWidth;
+            };
+
+            const updateArrows = () => {
+                const maxScroll = slider.scrollWidth - slider.clientWidth - 2;
+                prev.disabled = slider.scrollLeft <= 2;
+                next.disabled = slider.scrollLeft >= maxScroll;
+            };
+
+            const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+            prev.addEventListener('click', () => slider.scrollBy({ left: -step(), behavior }));
+            next.addEventListener('click', () => slider.scrollBy({ left: step(), behavior }));
+            slider.addEventListener('scroll', updateArrows, { passive: true });
+            window.addEventListener('resize', updateArrows);
+            updateArrows();
+        })();
+
+        // Navbar + progresso da timeline: um único listener de scroll
+        // (o Lenis rola a janela nativamente, então o evento dispara nos dois casos).
+        const nav = document.getElementById('main-nav');
+        const timelineProgress = document.querySelector('.timeline-progress');
+        const timelineStart = document.getElementById('timeline-start');
+        const timelineEnd = document.getElementById('timeline-end');
+
+        const onScroll = () => {
+            if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+
+            if (timelineProgress && timelineStart && timelineEnd) {
+                const startTop = timelineStart.getBoundingClientRect().top;
+                const endTop = timelineEnd.getBoundingClientRect().top;
+                const playhead = window.innerHeight * 0.5;
+                const percent = Math.min(Math.max(((playhead - startTop) / (endTop - startTop)) * 100, 0), 100);
+                timelineProgress.style.height = `${percent}%`;
+            }
+        };
+
+        let scrollQueued = false;
+        window.addEventListener('scroll', () => {
+            if (scrollQueued) return;
+            scrollQueued = true;
+            requestAnimationFrame(() => {
+                scrollQueued = false;
+                onScroll();
+            });
+        }, { passive: true });
+        onScroll();
+    </script>
+</Layout>

@@ -1,18 +1,35 @@
 ---
 import '../styles/global.css';
+import { languages, langCodes, defaultLang, getContent, LANG_STORAGE_KEY, type Lang } from '../i18n';
 
 interface Props {
+	lang?: Lang;
 	title?: string;
 	description?: string;
 }
 
-const {
-	title = "Guilherme Marinho | Soluções Full Stack & Segurança",
-	description = "Portfólio de Guilherme Marinho, desenvolvedor full stack com foco em back-end .NET e Python, IA aplicada e segurança. Projetos com ASP.NET, FastAPI, Next.js, LangChain e RAG.",
-} = Astro.props;
+const { lang = defaultLang } = Astro.props;
+const t = getContent(lang);
+const { title = t.meta.title, description = t.meta.description } = Astro.props;
+const locale = languages[lang];
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/images/og-image.jpg', Astro.site); // 1200x630 JPG: formato grande no LinkedIn/WhatsApp
+
+// Versões do site em cada idioma (hreflang): ajudam o Google a mostrar o idioma certo
+const alternates = langCodes.map((code) => ({
+	hreflang: languages[code].htmlLang,
+	href: new URL(languages[code].path, Astro.site).toString(),
+}));
+const defaultHref = new URL(languages[defaultLang].path, Astro.site).toString();
+
+// Config do script de idioma (roda antes da página pintar)
+const i18nConfig = {
+	current: lang,
+	key: LANG_STORAGE_KEY,
+	paths: Object.fromEntries(langCodes.map((code) => [code, languages[code].path])),
+	fallback: 'en',
+};
 
 // Dados estruturados: ajudam o Google a ligar o site aos perfis sociais
 const personJsonLd = JSON.stringify({
@@ -22,7 +39,7 @@ const personJsonLd = JSON.stringify({
 	alternateName: 'Guilherme Marinho',
 	url: Astro.site?.toString(),
 	image: new URL('/images/profile.jpg', Astro.site).toString(),
-	jobTitle: 'Desenvolvedor Full Stack',
+	jobTitle: t.meta.jobTitle,
 	address: { '@type': 'PostalAddress', addressLocality: 'Sorocaba', addressRegion: 'SP', addressCountry: 'BR' },
 	alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Paulista (UNIP)' },
 	knowsAbout: ['C#', '.NET', 'Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'LangChain', 'RAG', 'Agentes de IA', 'Docker'],
@@ -31,21 +48,44 @@ const personJsonLd = JSON.stringify({
 ---
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang={locale.htmlLang}>
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Idioma: na primeira visita segue o idioma do navegador (pt, en ou es; outros caem no inglês).
+         Depois que o visitante escolhe um idioma no menu, a escolha fica salva e passa a valer. -->
+    <script is:inline define:vars={{ i18n: i18nConfig }}>
+        (function () {
+            if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|linkedinbot|embedly|preview/i.test(navigator.userAgent)) return;
+            var target = null;
+            try { target = localStorage.getItem(i18n.key); } catch (e) { /* storage bloqueado */ }
+            if (!target || !i18n.paths[target]) {
+                var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+                target = i18n.fallback;
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).toLowerCase().split('-')[0];
+                    if (i18n.paths[code]) { target = code; break; }
+                }
+            }
+            if (target !== i18n.current) location.replace(i18n.paths[target] + location.search + location.hash);
+        })();
+    </script>
+
     <title>{title}</title>
     <meta name="description" content={description}>
     <meta name="author" content="Guilherme Marinho">
     <meta name="theme-color" content="#050505">
     <link rel="canonical" href={canonicalURL}>
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={defaultHref}>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <!-- Open Graph / redes sociais -->
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale" content={locale.ogLocale}>
+    {langCodes.filter((code) => code !== lang).map((code) => <meta property="og:locale:alternate" content={languages[code].ogLocale} />)}
     <meta property="og:site_name" content="MARINHO.DEV">
     <meta property="og:url" content={canonicalURL}>
     <meta property="og:title" content={title}>
@@ -54,7 +94,7 @@ const personJsonLd = JSON.stringify({
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Guilherme Marinho — Desenvolvedor Full Stack (.NET, Python e IA aplicada)">
+    <meta property="og:image:alt" content={t.meta.ogImageAlt}>
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content={title}>
     <meta name="twitter:description" content={description}>

@@ -1,12 +1,20 @@
 ---
 import Button from './Button.astro';
+import { languages, langCodes, getContent, LANG_STORAGE_KEY, type Lang } from '../i18n';
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getContent(lang);
 ---
 
 <!-- Navigation Header -->
 <nav id="main-nav"
     class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[1300px] transition-all duration-500">
-    <div class="glass-panel px-8 py-4 rounded-full flex items-center justify-between">
-        <a href="#hero" class="flex items-center gap-4 group cursor-pointer">
+    <div class="glass-panel pl-5 pr-3 sm:px-8 py-3 sm:py-4 rounded-full flex items-center justify-between gap-3">
+        <a href="#hero" class="flex items-center gap-3 sm:gap-4 group cursor-pointer shrink-0">
             <div class="flex gap-1">
                 <div class="w-2 h-6 bg-primary rounded-full"></div>
                 <div
@@ -15,19 +23,72 @@ import Button from './Button.astro';
                 <div class="w-2 h-6 bg-primary rounded-full"></div>
             </div>
             <span
-                class="font-oswald font-bold uppercase tracking-tighter text-xl nav-logo text-neutral-900 transition-colors">Marinho.dev</span>
+                class="font-oswald font-bold uppercase tracking-tighter text-lg sm:text-xl nav-logo text-neutral-900 transition-colors">Marinho.dev</span>
         </a>
 
         <div
             class="hidden lg:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-900/60">
-            <a href="#hero" class="nav-link hover:text-primary transition-colors">Início</a>
-            <a href="#sobre" class="nav-link hover:text-primary transition-colors">Sobre</a>
-            <a href="#projetos" class="nav-link hover:text-primary transition-colors">Projetos</a>
-            <a href="#contato" class="nav-link hover:text-primary transition-colors">Contato</a>
+            <a href="#hero" class="nav-link hover:text-primary transition-colors">{t.nav.home}</a>
+            <a href="#sobre" class="nav-link hover:text-primary transition-colors">{t.nav.about}</a>
+            <a href="#projetos" class="nav-link hover:text-primary transition-colors">{t.nav.projects}</a>
+            <a href="#contato" class="nav-link hover:text-primary transition-colors">{t.nav.contact}</a>
         </div>
 
-        <Button href="https://wa.me/5515991195225" target="_blank" variant="outline" size="sm" class="nav-btn nav-btn-text hover:bg-black hover:text-white">
-            Fale Comigo
-        </Button>
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Seletor de idioma -->
+            <details class="lang-switcher relative" data-storage-key={LANG_STORAGE_KEY}>
+                <summary
+                    class="nav-btn flex items-center gap-1.5 h-9 px-3 rounded-full border border-black/10 cursor-pointer select-none list-none font-oswald font-bold uppercase text-[10px] tracking-widest"
+                    aria-label={`${t.nav.language}: ${languages[lang].label}`}>
+                    <iconify-icon icon="solar:global-linear" class="text-sm"></iconify-icon>
+                    {languages[lang].short}
+                </summary>
+                <ul
+                    class="absolute right-0 top-[calc(100%+0.5rem)] min-w-[9.5rem] p-1.5 rounded-2xl bg-[#0A0A0A]/95 backdrop-blur-xl border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
+                    role="list">
+                    {langCodes.map((code) => (
+                        <li>
+                            <a href={languages[code].path} hreflang={languages[code].htmlLang} lang={languages[code].htmlLang}
+                                data-lang={code}
+                                aria-current={code === lang ? 'true' : undefined}
+                                class={`flex items-center justify-between gap-4 px-3 py-2 rounded-xl text-xs font-space transition-colors ${code === lang ? 'text-primary bg-white/5' : 'text-white/70 hover:text-white hover:bg-white/5'}`}>
+                                {languages[code].label}
+                                <span class="font-mono text-[9px] opacity-60">{languages[code].short}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </details>
+
+            <Button href="https://wa.me/5515991195225" target="_blank" variant="outline" size="sm" class="nav-btn nav-btn-text hover:bg-black hover:text-white !px-4 sm:!px-6 whitespace-nowrap">
+                {t.nav.cta}
+            </Button>
+        </div>
     </div>
 </nav>
+
+<script is:inline>
+    (() => {
+        const switcher = document.querySelector('.lang-switcher');
+        if (!switcher) return;
+        const key = switcher.dataset.storageKey;
+
+        // Escolha manual: salva o idioma para não seguir mais o do navegador
+        switcher.querySelectorAll('a[data-lang]').forEach((link) => {
+            link.addEventListener('click', () => {
+                try { localStorage.setItem(key, link.dataset.lang); } catch (_) { /* storage bloqueado */ }
+            });
+        });
+
+        // Fecha o menu ao clicar fora ou apertar Esc
+        document.addEventListener('click', (e) => {
+            if (switcher.open && !switcher.contains(e.target)) switcher.open = false;
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && switcher.open) {
+                switcher.open = false;
+                switcher.querySelector('summary')?.focus();
+            }
+        });
+    })();
+</script>

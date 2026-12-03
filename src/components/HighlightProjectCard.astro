@@ -1,5 +1,8 @@
 ---
+import { defaultLang, getContent, type Lang } from '../i18n';
+
 interface Props {
+  lang?: Lang;
   badge: string;
   codeTag: string;
   title: string;
@@ -14,6 +17,7 @@ interface Props {
 }
 
 const {
+  lang = defaultLang,
   badge,
   codeTag,
   title,
@@ -25,6 +29,8 @@ const {
   highlightClass = '',
   imagePosition = '50% 50%'
 } = Astro.props;
+
+const t = getContent(lang).card;
 ---
 
 <div class="slider-item">
@@ -41,13 +47,13 @@ const {
                     {title}
                 </h3>
                 <p class="text-white/50 text-[9px] mb-1 uppercase font-mono">
-                    Problema: {problem}
+                    {t.problem}: {problem}
                 </p>
                 <p class="text-white/60 text-[10px] mb-6 uppercase line-clamp-2 font-space">
                     {description}
                 </p>
                 <a href={link} target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                    View Repo <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
+                    {t.viewRepo} <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
                 </a>
             </div>
         </div>

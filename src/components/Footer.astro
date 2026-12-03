@@ -1,4 +1,12 @@
 ---
+import { getContent, type Lang } from '../i18n';
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getContent(lang);
 ---
 
 <!-- Footer Component -->
@@ -17,8 +25,8 @@
                         class="text-primary italic">.dev</span></span>
                 <p
                     class="font-space text-[10px] text-white/30 uppercase tracking-[0.3em] leading-relaxed">
-                    Desenvolvedor Full Stack & Segurança. <br />
-                    Transformando complexidade em elegância.
+                    {t.footer.tagline} <br />
+                    {t.footer.taglineSub}
                 </p>
             </div>
             <div class="flex items-center gap-4">
@@ -30,17 +38,16 @@
         <!-- Column 2: Quick Links / Navigation -->
         <div class="flex flex-col gap-8 md:items-center">
             <div class="flex flex-col gap-4">
-                <span class="text-[9px] font-mono text-primary uppercase font-bold tracking-[0.5em]">//
-                    Navegação</span>
+                <span class="text-[9px] font-mono text-primary uppercase font-bold tracking-[0.5em]">{t.footer.navigation}</span>
                 <div class="flex flex-wrap gap-x-8 gap-y-4">
                     <a href="#hero"
-                        class="text-xs font-oswald uppercase tracking-widest text-white/40 hover:text-white transition-colors">Início</a>
+                        class="text-xs font-oswald uppercase tracking-widest text-white/40 hover:text-white transition-colors">{t.nav.home}</a>
                     <a href="#sobre"
-                        class="text-xs font-oswald uppercase tracking-widest text-white/40 hover:text-white transition-colors">Sobre</a>
+                        class="text-xs font-oswald uppercase tracking-widest text-white/40 hover:text-white transition-colors">{t.nav.about}</a>
                     <a href="#projetos"
-                        class="text-xs font-oswald uppercase tracking-widest text-white/40 hover:text-white transition-colors">Projetos</a>
+                        class="text-xs font-oswald uppercase tracking-widest text-white/40 hover:text-white transition-colors">{t.nav.projects}</a>
                     <a href="#contato"
-                        class="text-xs font-oswald uppercase tracking-widest text-white/40 hover:text-white transition-colors">Contato</a>
+                        class="text-xs font-oswald uppercase tracking-widest text-white/40 hover:text-white transition-colors">{t.nav.contact}</a>
                 </div>
             </div>
         </div>
@@ -48,8 +55,7 @@
         <!-- Column 3: Social Connectivity -->
         <div class="flex flex-col gap-8 md:items-end">
             <div class="flex flex-col gap-6 md:items-end w-full">
-                <span class="text-[9px] font-mono text-primary uppercase font-bold tracking-[0.5em]">//
-                    Connect</span>
+                <span class="text-[9px] font-mono text-primary uppercase font-bold tracking-[0.5em]">{t.footer.connect}</span>
                 <div class="flex gap-4">
                     <a href="https://www.linkedin.com/in/guilherme-marinho04/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
                         class="w-12 h-12 rounded-full glass-panel border border-white/10 flex items-center justify-center text-white/80 hover:text-primary hover:border-primary/50 transition-all group shadow-lg">
@@ -76,8 +82,7 @@
                 class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent group-hover:h-20 transition-all duration-700">
             </div>
             <span
-                class="text-[9px] font-mono text-white/20 uppercase tracking-[0.8em] group-hover:text-primary transition-colors">Back
-                to Top</span>
+                class="text-[9px] font-mono text-white/20 uppercase tracking-[0.8em] group-hover:text-primary transition-colors">{t.footer.backToTop}</span>
         </button>
     </div>
 </footer>

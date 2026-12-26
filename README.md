@@ -8,7 +8,7 @@ Portfólio pessoal de **Guilherme Marinho**, desenvolvedor full stack com foco e
 
 - **Hero**: apresentação, foto e chamadas para projetos e contato
 - **Sobre**: stack, linha do tempo da carreira, competências e formação
-- **Projetos**: Nexus-AI, News Analytics Platform, WebPrime Motors e Xedit em destaque, além de Biblioteca Virtual, FilmsPro, Banco Digital, Agente Agno, Vision Mind e Ransomware Shield
+- **Projetos**: Reator LLM Local, CleanChain, Nexus-AI e News Analytics Platform em destaque, além de Xedit, WebPrime Motors, Livú Nutri, Galilei e Vision Mind
 - **Contato**: WhatsApp, e-mail, LinkedIn e redes
 
 ## Tecnologias

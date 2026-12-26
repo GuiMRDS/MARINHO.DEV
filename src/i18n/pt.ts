@@ -73,7 +73,7 @@ export const pt = {
 				title: 'Desenvolvedor',
 				highlight: 'Full Stack & IA',
 				description:
-					'Projetos freelance e próprios: sistema de gestão para a Web Prime Motors (ASP.NET Core e SQL Server, com deploy no Azure) e projetos de IA com RAG, agentes e automação, como Nexus-AI, News Analytics e CleanChain.',
+					'Projetos freelance e próprios: sistema de gestão para a Web Prime Motors (ASP.NET Core e SQL Server) e projetos de IA com agentes, RAG e automação, como Reator LLM Local, CleanChain, Nexus-AI e News Analytics.',
 				tags: ['Full Stack', 'GenAI', 'Agentes de IA'],
 			},
 		},
@@ -94,91 +94,81 @@ export const pt = {
 		titleMid: 'soluções reais.',
 		titleHighlight: 'Full Stack, IA e Automação.',
 		subtitle:
-			'Cada projeto resolve um problema específico — desde aplicações web completas até automações com inteligência artificial.',
+			'Do app desktop ao agente de IA: cada projeto resolve um problema específico.',
 		featured: {
+			reator: {
+				category: '// IA LOCAL & FERRAMENTAS DEV',
+				status: '🖥️ v2.0 · Desktop',
+				problem: 'Controlar os modelos de IA da própria máquina sem depender do terminal.',
+				description:
+					'Painel web e desktop para Ollama, LM Studio e llama.cpp: liga runtimes, testa modelos e planeja o uso de GPU e RAM, com servidor MCP para agentes de código. Mais de 600 testes, CI e instaladores para Windows, Linux e macOS.',
+			},
+			cleanchain: {
+				category: '// AGENTE DE IA & SEGURANÇA',
+				status: '🛡️ v1.2 · Desktop',
+				problem: 'Liberar espaço em disco com IA sem o risco de apagar o que não devia.',
+				description:
+					'Agente que analisa o disco, explica o que ocupa espaço e só limpa com a sua aprovação. Cada item é validado duas vezes e vai para a Lixeira. IA na nuvem ou local, servidor MCP, 280 testes e instaladores para Windows, macOS e Linux.',
+			},
 			nexus: {
 				category: '// IA APLICADA & RAG',
 				status: '🧠 AI Project',
 				problem: 'Responder perguntas sobre uma base de documentos sem inventar informações.',
 				description:
-					'Assistente com RAG, busca semântica, reranqueamento e controle de alucinação, sempre citando as fontes. Testes com pytest e deploy em Docker na Oracle Cloud via GitHub Actions.',
+					'Assistente RAG que cita as fontes, valida os números e refaz as contas em código. Avaliado com 99 perguntas: 95,4% de recall@5 e 2,9% de alucinação nas 34 sem resposta na base. 200 testes e CI no GitHub Actions.',
 			},
 			news: {
 				category: '// AGENTES DE IA & DADOS DE MERCADO',
 				status: '📈 Multiagentes',
 				problem: 'Explicar ao investidor o que move o mercado, sem notícia inventada nem número errado.',
 				description:
-					'Redação de agentes (Agno + Groq) que pesquisa, apura em várias fontes, checa os fatos contra dados reais da B3, Selic, CDI, IPCA e dólar e entrega a matéria com referências. Painel Quantum Terminal com telemetria do pipeline em tempo real.',
-			},
-			webprime: {
-				category: '// FULL STACK & SISTEMAS',
-				status: '💻 .NET MVC',
-				problem: 'Gerenciar catálogo de veículos, usuários e vendas em uma plataforma web.',
-				description:
-					'Sistema de gestão de concessionária com ASP.NET Core MVC, Entity Framework Core (Code First), perfis de acesso Administrador e Padrão, e CRUD completo de usuários e veículos.',
-			},
-			xedit: {
-				category: '// FULL STACK & BACK-END',
-				status: '🌐 Online',
-				problem: 'Construir do zero uma plataforma web com cadastro, autenticação e ativação de contas.',
-				description:
-					'Projeto desenvolvido de ponta a ponta no curso.dev: API com Next.js, PostgreSQL com migrations, sessões, ativação por e-mail, testes com Jest e CI no GitHub Actions. No ar em xedit.com.br.',
+					'Redação de agentes (Agno + Groq) que pesquisa, apura em várias fontes, checa os fatos contra dados reais da B3, Selic, CDI, IPCA e dólar e entrega a matéria com referências. Painel com telemetria em tempo real, mais de 100 testes e CI.',
 			},
 		},
 		highlightsTitle: '// Outros destaques',
 		prevLabel: 'Projeto anterior',
 		nextLabel: 'Próximo projeto',
 		highlights: {
-			biblioteca: {
-				title: 'Biblioteca Virtual',
-				codeTag: '[ 04 // C# ]',
-				problem: 'Controlar acervo, usuários e empréstimos de uma biblioteca.',
-				description:
-					'Sistema em C# com .NET: cadastro de livros e usuários, empréstimos, devoluções e consulta ao acervo, aplicando POO. Projeto PIM da UNIP.',
+			xedit: {
+				title: 'Xedit',
+				codeTag: '[ 05 // NEXT.JS ]',
+				problem: 'Construir do zero uma plataforma com cadastro, login e ativação de contas.',
+				description: 'API com Next.js e PostgreSQL, sessões, ativação por e-mail, testes com Jest e CI. Feito no curso.dev.',
+			},
+			webprime: {
+				title: 'WebPrime Motors',
+				codeTag: '[ 06 // .NET ]',
+				problem: 'Gerenciar veículos, usuários e vendas de uma concessionária.',
+				description: 'Sistema web com ASP.NET Core MVC, Entity Framework Core e SQL Server.',
+			},
+			livu: {
+				title: 'Livú Nutri',
+				codeTag: '[ 07 // IA & SAÚDE ]',
+				problem: 'Registrar refeições sem digitar cada alimento.',
+				description: 'App web que calcula os macros a partir da foto do prato e mostra o progresso. Next.js e PostgreSQL.',
+			},
+			galilei: {
+				title: 'Galilei',
+				codeTag: '[ 08 // AGENTE PESSOAL ]',
+				problem: 'Reunir chat, e-mail, agenda e notas em um só assistente.',
+				description: 'Painel 3D em Three.js com o Claude Code como cérebro, rodando na própria máquina.',
 			},
 			vision: {
 				title: 'Vision Mind',
-				codeTag: '[ 05 // LANGCHAIN ]',
+				codeTag: '[ 09 // LANGCHAIN ]',
 				problem: 'Interpretar imagens e gerar explicações de forma automatizada.',
 				description:
 					'Assistente multimodal com Python, LangChain e Gemini Vision: agente ReAct que escolhe a ferramenta certa, analisa imagens e mantém o contexto da conversa.',
-			},
-			banco: {
-				title: 'Banco Digital',
-				codeTag: '[ 06 // POO ]',
-				problem: 'Simular as operações de um banco digital com regras de negócio.',
-				description:
-					'Sistema em Java via terminal: contas corrente e poupança, depósito, saque, transferência e extrato, com herança, polimorfismo e interfaces.',
-			},
-			agno: {
-				title: 'Agente Agno',
-				codeTag: '[ 07 // RAG ]',
-				problem: 'Criar agentes de IA com memória e consulta a documentos.',
-				description:
-					'Plataforma modular com Agno, Groq, FastAPI, Streamlit e ChromaDB: RAG com PDFs e memória persistente.',
-			},
-			filmspro: {
-				title: 'FilmsPro',
-				codeTag: '[ 08 // FASTAPI ]',
-				problem: 'Recomendar filmes a partir de preferências em linguagem natural.',
-				description: 'API REST com FastAPI e agente Agno + Groq que consulta a OMDB e devolve recomendações.',
-			},
-			ransomware: {
-				title: 'Ransomware Shield',
-				codeTag: '[ 09 // SECURITY ]',
-				problem: 'Entender na prática como ransomware e keylogger operam.',
-				description:
-					'Simulação educacional, em ambiente isolado, de criptografia de arquivos com recuperação por chave e captura de teclas.',
 			},
 		},
 		exploreGithub: 'Explore mais no GitHub',
 		evidenceTitle: 'Evidências Técnicas & Trajetória',
 		evidence: {
 			projects: {
-				metric: '10',
+				metric: '9',
 				title: 'Projetos em Destaque',
-				description: 'Projetos próprios no GitHub: APIs, sistemas web, agentes de IA e estudos de segurança.',
-				tag: 'Com testes & CI',
+				description: 'Produtos desktop, agentes de IA e sistemas web, do código à entrega.',
+				tag: '4 principais com testes & CI',
 			},
 			experience: {
 				metric: '+3 Anos',

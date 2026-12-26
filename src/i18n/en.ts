@@ -74,7 +74,7 @@ export const en: Content = {
 				title: 'Full Stack',
 				highlight: '& AI Developer',
 				description:
-					'Freelance and personal projects: a management system for Web Prime Motors (ASP.NET Core and SQL Server, deployed on Azure) and AI projects with RAG, agents and automation, such as Nexus-AI, News Analytics and CleanChain.',
+					'Freelance and personal projects: a management system for Web Prime Motors (ASP.NET Core and SQL Server) and AI projects with agents, RAG and automation, such as Reator LLM Local, CleanChain, Nexus-AI and News Analytics.',
 				tags: ['Full Stack', 'GenAI', 'AI Agents'],
 			},
 		},
@@ -95,91 +95,81 @@ export const en: Content = {
 		titleMid: 'real solutions.',
 		titleHighlight: 'Full Stack, AI and Automation.',
 		subtitle:
-			'Each project solves a specific problem — from complete web applications to automations powered by artificial intelligence.',
+			'From desktop apps to AI agents: each project solves a specific problem.',
 		featured: {
+			reator: {
+				category: '// LOCAL AI & DEV TOOLS',
+				status: '🖥️ v2.0 · Desktop',
+				problem: "Control your machine's AI models without relying on the terminal.",
+				description:
+					'Web and desktop dashboard for Ollama, LM Studio and llama.cpp: starts runtimes, tests models and plans GPU and RAM use, with an MCP server for coding agents. Over 600 tests, CI and installers for Windows, Linux and macOS.',
+			},
+			cleanchain: {
+				category: '// AI AGENT & SAFETY',
+				status: '🛡️ v1.2 · Desktop',
+				problem: 'Free up disk space with AI without the risk of deleting the wrong thing.',
+				description:
+					'An agent that analyzes the disk, explains what takes up space and only cleans with your approval. Every item is validated twice and goes to the Trash. Cloud or local AI, MCP server, 280 tests and installers for Windows, macOS and Linux.',
+			},
 			nexus: {
 				category: '// APPLIED AI & RAG',
 				status: '🧠 AI Project',
 				problem: 'Answer questions about a document base without making things up.',
 				description:
-					'Assistant with RAG, semantic search, reranking and hallucination control, always citing its sources. Tested with pytest and deployed with Docker on Oracle Cloud via GitHub Actions.',
+					'RAG assistant that cites its sources, validates numbers and redoes the math in code. Evaluated on 99 questions: 95.4% recall@5 and 2.9% hallucination on the 34 with no answer in the documents. 200 tests and CI on GitHub Actions.',
 			},
 			news: {
 				category: '// AI AGENTS & MARKET DATA',
 				status: '📈 Multi-agent',
 				problem: 'Explain to investors what moves the market, with no made-up news or wrong numbers.',
 				description:
-					'A newsroom of agents (Agno + Groq) that researches, verifies across multiple sources, fact-checks against real Brazilian market data (B3, Selic, CDI, IPCA and the dollar) and delivers the article with references. Quantum Terminal dashboard with real-time pipeline telemetry.',
-			},
-			webprime: {
-				category: '// FULL STACK & SYSTEMS',
-				status: '💻 .NET MVC',
-				problem: 'Manage a vehicle catalog, users and sales on a web platform.',
-				description:
-					'Car dealership management system with ASP.NET Core MVC, Entity Framework Core (Code First), Admin and Standard access roles, and full CRUD for users and vehicles.',
-			},
-			xedit: {
-				category: '// FULL STACK & BACK-END',
-				status: '🌐 Online',
-				problem: 'Build a web platform from scratch with sign-up, authentication and account activation.',
-				description:
-					'Built end to end in the curso.dev course: Next.js API, PostgreSQL with migrations, sessions, email activation, Jest tests and CI on GitHub Actions. Live at xedit.com.br.',
+					'A newsroom of agents (Agno + Groq) that researches, verifies across multiple sources, fact-checks against real Brazilian market data (B3, Selic, CDI, IPCA and the dollar) and delivers the article with references. Dashboard with real-time telemetry, over 100 tests and CI.',
 			},
 		},
 		highlightsTitle: '// Other highlights',
 		prevLabel: 'Previous project',
 		nextLabel: 'Next project',
 		highlights: {
-			biblioteca: {
-				title: 'Virtual Library',
-				codeTag: '[ 04 // C# ]',
-				problem: "Manage a library's collection, users and loans.",
-				description:
-					'C# and .NET system: book and user registration, loans, returns and catalog search, applying OOP. UNIP PIM project.',
+			xedit: {
+				title: 'Xedit',
+				codeTag: '[ 05 // NEXT.JS ]',
+				problem: 'Build a platform from scratch with sign-up, login and account activation.',
+				description: 'Next.js and PostgreSQL API, sessions, email activation, Jest tests and CI. Built in the curso.dev course.',
+			},
+			webprime: {
+				title: 'WebPrime Motors',
+				codeTag: '[ 06 // .NET ]',
+				problem: "Manage a car dealership's vehicles, users and sales.",
+				description: 'Web system with ASP.NET Core MVC, Entity Framework Core and SQL Server.',
+			},
+			livu: {
+				title: 'Livú Nutri',
+				codeTag: '[ 07 // AI & HEALTH ]',
+				problem: 'Log meals without typing in every food.',
+				description: 'Web app that works out macros from a photo of the plate and tracks progress. Next.js and PostgreSQL.',
+			},
+			galilei: {
+				title: 'Galilei',
+				codeTag: '[ 08 // PERSONAL AGENT ]',
+				problem: 'Bring chat, email, calendar and notes into one assistant.',
+				description: '3D dashboard in Three.js with Claude Code as its brain, running on your own machine.',
 			},
 			vision: {
 				title: 'Vision Mind',
-				codeTag: '[ 05 // LANGCHAIN ]',
+				codeTag: '[ 09 // LANGCHAIN ]',
 				problem: 'Interpret images and generate explanations automatically.',
 				description:
 					'Multimodal assistant with Python, LangChain and Gemini Vision: a ReAct agent that picks the right tool, analyzes images and keeps the conversation context.',
-			},
-			banco: {
-				title: 'Digital Bank',
-				codeTag: '[ 06 // OOP ]',
-				problem: "Simulate a digital bank's operations with business rules.",
-				description:
-					'Terminal-based Java system: checking and savings accounts, deposits, withdrawals, transfers and statements, using inheritance, polymorphism and interfaces.',
-			},
-			agno: {
-				title: 'Agno Agent',
-				codeTag: '[ 07 // RAG ]',
-				problem: 'Build AI agents with memory and document lookup.',
-				description:
-					'Modular platform with Agno, Groq, FastAPI, Streamlit and ChromaDB: RAG over PDFs and persistent memory.',
-			},
-			filmspro: {
-				title: 'FilmsPro',
-				codeTag: '[ 08 // FASTAPI ]',
-				problem: 'Recommend movies based on preferences written in natural language.',
-				description: 'REST API with FastAPI and an Agno + Groq agent that queries OMDB and returns recommendations.',
-			},
-			ransomware: {
-				title: 'Ransomware Shield',
-				codeTag: '[ 09 // SECURITY ]',
-				problem: 'Understand in practice how ransomware and keyloggers operate.',
-				description:
-					'Educational simulation, in an isolated environment, of file encryption with key-based recovery and keystroke capture.',
 			},
 		},
 		exploreGithub: 'Explore more on GitHub',
 		evidenceTitle: 'Technical Evidence & Track Record',
 		evidence: {
 			projects: {
-				metric: '10',
+				metric: '9',
 				title: 'Featured Projects',
-				description: 'Personal projects on GitHub: APIs, web systems, AI agents and security studies.',
-				tag: 'With tests & CI',
+				description: 'Desktop products, AI agents and web systems, from code to delivery.',
+				tag: 'Top 4 with tests & CI',
 			},
 			experience: {
 				metric: '3+ Years',

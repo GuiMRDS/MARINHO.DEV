@@ -10,7 +10,10 @@ interface Props {
   imageAlt?: string;
   problem: string;
   description: string;
-  link: string;
+  /** link do código (GitHub); omita se o repositório não for público */
+  link?: string;
+  /** link da aplicação no ar (opcional) */
+  demo?: string;
   highlightClass?: string;
   /** ponto da imagem que fica no centro do card (CSS object-position), ex.: '30% 50%' */
   imagePosition?: string;
@@ -26,6 +29,7 @@ const {
   problem,
   description,
   link,
+  demo,
   highlightClass = '',
   imagePosition = '50% 50%'
 } = Astro.props;
@@ -52,9 +56,18 @@ const t = getContent(lang).card;
                 <p class="text-white/60 text-[10px] mb-6 uppercase line-clamp-2 font-space">
                     {description}
                 </p>
-                <a href={link} target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                    {t.viewRepo} <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
-                </a>
+                <div class="flex flex-wrap gap-x-6 gap-y-2">
+                    {demo && (
+                        <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={`${t.viewLive}: ${t.openLiveLabel.replace('{name}', title)}`} class="text-[10px] font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+                            {t.viewLive} <iconify-icon icon="solar:global-bold"></iconify-icon>
+                        </a>
+                    )}
+                    {link && (
+                        <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`${t.viewRepo}: ${t.viewCodeLabel.replace('{name}', title)}`} class="text-[10px] font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+                            {t.viewRepo} <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
+                        </a>
+                    )}
+                </div>
             </div>
         </div>
     </div>

@@ -73,7 +73,7 @@ const withIcons = (labels: string[], icons: (string | undefined)[]) =>
                         <span class="block">{t.hero.headline[0]}</span>
                         <span
                             class="block bg-gradient-to-r from-[#FF5C00] to-[#FF8A00] bg-clip-text text-transparent">{t.hero.headline[1]}</span>
-                        <span class="block text-transparent py-2"
+                        <span class="block text-transparent pt-2 pb-[0.36em]"
                             style="-webkit-text-stroke: 1.5px #050505;">{t.hero.headline[2]}</span>
                         <span class="block">{t.hero.headline[3]}</span>
                     </h1>
@@ -111,7 +111,7 @@ const withIcons = (labels: string[], icons: (string | undefined)[]) =>
                         </div>
 
                         <!-- Floating Badge 1 (Top Right) -->
-                        <div class="badge top-[6%] right-3 xl:-right-[5%] shadow-2xl scale-[0.8] sm:scale-90 origin-right" style="animation-delay: 0s;">
+                        <div class="badge top-[6%] right-3 xl:-right-4 shadow-2xl scale-[0.8] sm:scale-90 origin-right" style="animation-delay: 0s;">
                             <iconify-icon icon="solar:shield-check-bold"
                                 style="color: #FF5C00; font-size: 18px;"></iconify-icon>
                             {t.hero.badgeSecurity}
@@ -368,6 +368,52 @@ const withIcons = (labels: string[], icons: (string | undefined)[]) =>
 
                     <!-- PRIMARY FEATURED PROJECTS GRID -->
                     <div class="reveal-in flex flex-col gap-8 md:gap-12">
+                        <!-- REATOR LLM LOCAL -->
+                        <ProjectCard
+                            lang={lang}
+                            category={fp.reator.category}
+                            title="Reator"
+                            highlightTitle="LLM Local"
+                            status={fp.reator.status}
+                            statusClass="production"
+                            problem={fp.reator.problem}
+                            description={fp.reator.description}
+                            image="/images/projects/reator-llm-local.webp"
+                            imagePosition="50% 0%"
+                            imageAlt="Reator LLM Local"
+                            link="https://github.com/GuiMRDS/reator-llm-local"
+                            tags={[
+                                { icon: "simple-icons:typescript", label: "TypeScript" },
+                                { icon: "simple-icons:react", label: "React" },
+                                { icon: "simple-icons:electron", label: "Electron" },
+                                { icon: "simple-icons:fastify", label: "Fastify" },
+                                { label: "MCP" }
+                            ]}
+                        />
+
+                        <!-- CLEANCHAIN -->
+                        <ProjectCard
+                            lang={lang}
+                            category={fp.cleanchain.category}
+                            title="Clean"
+                            highlightTitle="Chain"
+                            status={fp.cleanchain.status}
+                            statusClass="production"
+                            problem={fp.cleanchain.problem}
+                            description={fp.cleanchain.description}
+                            image="/images/projects/cleanchain.webp"
+                            imagePosition="0% 0%"
+                            imageAlt="CleanChain"
+                            link="https://github.com/GuiMRDS/CleanChain"
+                            tags={[
+                                { icon: "simple-icons:python", label: "Python" },
+                                { icon: "simple-icons:fastapi", label: "FastAPI" },
+                                { icon: "simple-icons:langchain", label: "LangChain" },
+                                { icon: "simple-icons:electron", label: "Electron" },
+                                { label: "MCP" }
+                            ]}
+                        />
+
                         <!-- NEXUS-AI -->
                         <ProjectCard
                             lang={lang}
@@ -412,49 +458,6 @@ const withIcons = (labels: string[], icons: (string | undefined)[]) =>
                                 { icon: "simple-icons:javascript", label: "JavaScript" }
                             ]}
                         />
-
-                        <!-- WEBPRIME MOTORS -->
-                        <ProjectCard
-                            lang={lang}
-                            category={fp.webprime.category}
-                            title="WebPrime"
-                            highlightTitle="Motors"
-                            status={fp.webprime.status}
-                            statusClass="production"
-                            problem={fp.webprime.problem}
-                            description={fp.webprime.description}
-                            image="/images/projects/webprime-motors.webp"
-                            imagePosition="27% 50%"
-                            imageAlt="WebPrime Motors"
-                            link="https://github.com/GuiMRDS/WebPrimeMotors"
-                            tags={[
-                                { icon: "simple-icons:dotnet", label: "ASP.NET MVC" },
-                                { label: "EF Core" },
-                                { icon: "simple-icons:microsoftsqlserver", label: "SQL Server" },
-                                { icon: "simple-icons:bootstrap", label: "Bootstrap" }
-                            ]}
-                        />
-
-                        <!-- XEDIT -->
-                        <ProjectCard
-                            lang={lang}
-                            category={fp.xedit.category}
-                            highlightTitle="Xedit"
-                            status={fp.xedit.status}
-                            statusClass="production"
-                            problem={fp.xedit.problem}
-                            description={fp.xedit.description}
-                            image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop"
-                            imageAlt="Xedit"
-                            link="https://github.com/GuiMRDS/xedit"
-                            demo="https://xedit.com.br"
-                            tags={[
-                                { icon: "simple-icons:nextdotjs", label: "Next.js" },
-                                { icon: "simple-icons:postgresql", label: "PostgreSQL" },
-                                { icon: "simple-icons:jest", label: "Jest" },
-                                { icon: "simple-icons:githubactions", label: "GitHub Actions" }
-                            ]}
-                        />
                     </div>
 
                     <!-- HIGHLIGHTS SLIDER -->
@@ -479,22 +482,64 @@ const withIcons = (labels: string[], icons: (string | undefined)[]) =>
                         </div>
 
                         <div id="highlights-slider" class="highlights-slider">
-                            <!-- HIGHLIGHT: Biblioteca Virtual -->
+                            <!-- HIGHLIGHT: Xedit -->
                             <HighlightProjectCard
                                 lang={lang}
-                                badge="📚 .NET"
-                                codeTag={hl.biblioteca.codeTag}
-                                title={hl.biblioteca.title}
-                                problem={hl.biblioteca.problem}
-                                description={hl.biblioteca.description}
-                                image="https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop"
-                                link="https://github.com/GuiMRDS/Biblioteca_Virtual"
+                                badge="🌐 Full Stack"
+                                codeTag={hl.xedit.codeTag}
+                                title={hl.xedit.title}
+                                problem={hl.xedit.problem}
+                                description={hl.xedit.description}
+                                image="/images/projects/xedit.webp"
+                                imagePosition="0% 0%"
+                                link="https://github.com/GuiMRDS/xedit"
+                                demo="https://xedit.com.br"
+                            />
+
+                            <!-- HIGHLIGHT: WebPrime Motors (sem link até o repositório ser limpo) -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="💻 .NET"
+                                codeTag={hl.webprime.codeTag}
+                                title={hl.webprime.title}
+                                problem={hl.webprime.problem}
+                                description={hl.webprime.description}
+                                image="/images/projects/webprime-motors.webp"
+                                imagePosition="27% 50%"
+                                highlightClass="project-card-highlight"
+                            />
+
+                            <!-- HIGHLIGHT: Livú Nutri (repositório privado: só o app no ar) -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="🥗 GenAI"
+                                codeTag={hl.livu.codeTag}
+                                title={hl.livu.title}
+                                problem={hl.livu.problem}
+                                description={hl.livu.description}
+                                image="/images/projects/livu-nutri.webp"
+                                imagePosition="50% 50%"
+                                demo="https://livu-nutri.vercel.app"
+                            />
+
+                            <!-- HIGHLIGHT: Galilei -->
+                            <HighlightProjectCard
+                                lang={lang}
+                                badge="🌌 Agents"
+                                codeTag={hl.galilei.codeTag}
+                                title={hl.galilei.title}
+                                problem={hl.galilei.problem}
+                                description={hl.galilei.description}
+                                image="/images/projects/galilei.webp"
+                                imagePosition="50% 50%"
+                                link="https://github.com/GuiMRDS/Galilei"
+                                highlightClass="project-card-highlight"
                             />
 
                             <!-- HIGHLIGHT: Vision Mind -->
                             <HighlightProjectCard
                                 lang={lang}
-                                badge="🧠 GenAI"
+                                badge="🧠 LangChain"
                                 codeTag={hl.vision.codeTag}
                                 title={hl.vision.title}
                                 problem={hl.vision.problem}
@@ -502,58 +547,6 @@ const withIcons = (labels: string[], icons: (string | undefined)[]) =>
                                 image="/images/projects/vision-mind.webp"
                                 imagePosition="26% 50%"
                                 link="https://github.com/GuiMRDS/Vision_Mind"
-                                highlightClass="project-card-highlight"
-                            />
-
-                            <!-- HIGHLIGHT: Banco Digital -->
-                            <HighlightProjectCard
-                                lang={lang}
-                                badge="🏦 Java"
-                                codeTag={hl.banco.codeTag}
-                                title={hl.banco.title}
-                                problem={hl.banco.problem}
-                                description={hl.banco.description}
-                                image="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?q=80&w=1200&auto=format&fit=crop"
-                                link="https://github.com/GuiMRDS/Banco_Digital"
-                            />
-
-                            <!-- HIGHLIGHT: Agente Agno -->
-                            <HighlightProjectCard
-                                lang={lang}
-                                badge="🤖 Agents"
-                                codeTag={hl.agno.codeTag}
-                                title={hl.agno.title}
-                                problem={hl.agno.problem}
-                                description={hl.agno.description}
-                                image="/images/projects/agente-agno.webp"
-                                imagePosition="62% 50%"
-                                link="https://github.com/GuiMRDS/Agente_Agno"
-                                highlightClass="project-card-highlight"
-                            />
-
-                            <!-- HIGHLIGHT: FilmsPro -->
-                            <HighlightProjectCard
-                                lang={lang}
-                                badge="🎬 API"
-                                codeTag={hl.filmspro.codeTag}
-                                title={hl.filmspro.title}
-                                problem={hl.filmspro.problem}
-                                description={hl.filmspro.description}
-                                image="/images/projects/filmspro.webp"
-                                link="https://github.com/GuiMRDS/FilmsPro"
-                            />
-
-                            <!-- HIGHLIGHT: Ransomware Shield -->
-                            <HighlightProjectCard
-                                lang={lang}
-                                badge="🔒 Cyber"
-                                codeTag={hl.ransomware.codeTag}
-                                title={hl.ransomware.title}
-                                problem={hl.ransomware.problem}
-                                description={hl.ransomware.description}
-                                image="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
-                                link="https://github.com/GuiMRDS/Ransomware_and_Keylogger_Shield"
-                                highlightClass="project-card-highlight"
                             />
                         </div>
                     </div>
